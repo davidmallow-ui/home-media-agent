@@ -26,6 +26,16 @@ flowchart LR
 4. It downloads, scans Plex and tells you when it's ready.
 5. ✅ **You approve anything that gets renamed or deleted.**
 
+## Legal sources only
+
+**The agent is set up to download only from legal sources, and to stay out of piracy.** That's built in three ways:
+
+1. **The search tool only knows legal sources.** It looks for public domain, Creative Commons and artist-approved media on the Internet Archive.
+2. **It checks again before downloading.** If an item is missing the right licence, or is streaming-only, the tool refuses it.
+3. **The agent's instructions say no.** Ask for a new release and it should tell you it can't get it, and suggest a streaming service, rental or library instead.
+
+These limits cover the agent. qBittorrent is a general-purpose app, so anything you add to it yourself is your responsibility.
+
 ## The part I find interesting: guardrails
 
 An agent that can download and delete files needs limits that don't depend on it behaving well.

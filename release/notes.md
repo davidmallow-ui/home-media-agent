@@ -16,6 +16,6 @@ Install [Claude Code](https://code.claude.com/docs/en/setup) on an always-on Ubu
 
 ### Good to Know
 - You need a paid Claude plan, a Plex account and a Private Internet Access subscription.
-- It finds public domain and Creative Commons media only, not current shows or new releases.
+- **Legal sources only.** The agent finds public domain, Creative Commons and artist-approved media. It's set up to refuse piracy, so it won't get current shows or new releases.
 - Back up anything you can't replace first.
 - Built with Claude. MIT license.
