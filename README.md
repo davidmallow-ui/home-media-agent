@@ -50,6 +50,7 @@ An agent that can download and delete files needs limits that don't depend on it
 | Deleting the wrong thing | Every download and deletion triggers an approval prompt. Deletion starts switched off in Plex. |
 | Traffic leaving outside the VPN | qBittorrent has no network except through the VPN. |
 | Exposing your home network | Phone access uses Claude Code Remote Control, so no router ports are opened. |
+| Reaching signed-in accounts | The optional browser setup runs as a separate assistant. The media agent gets no browser. |
 | Leaking passwords | They stay in a local `.env` file the agent is told, and set, not to read. |
 
 ## Progress
@@ -62,6 +63,7 @@ An agent that can download and delete files needs limits that don't depend on it
 - [ ] First download, from request to TV
 - [ ] Control it from my phone
 - [ ] Clean up old media with approvals
+- [ ] Optional: a signed-in browser I can use from my phone
 
 Details in the [build log](BUILD-LOG.md).
 
