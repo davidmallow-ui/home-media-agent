@@ -8,6 +8,10 @@ I'm building this one step at a time to learn AI agents, and sharing what I lear
 
 ## How it works
 
+<img src="docs/workflow.png" width="480" alt="Ask your phone for a movie. An AI agent does the rest. A demo movie library of public domain and Creative Commons films, above four steps. Claude app: I ask, and approve. Mini PC: runs the agent at home. qBittorrent: downloads, behind a VPN. Plex: plays it on my TV.">
+
+<sub>Screenshot: a demo library in [Plex Lite](https://github.com/Obednal97/plex-lite), a third-party Plex app, by Obednal97 ([full credits](https://github.com/Obednal97/plex-lite/blob/main/docs/screenshots/CREDITS.md)). Resized, with text added. This image is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), not MIT.</sub>
+
 ```mermaid
 flowchart LR
   phone["Claude app<br/>on your phone"] <--> agent["Claude Code<br/>on a mini PC"]
@@ -97,4 +101,4 @@ It won't find current shows or new releases. Uploaders set the licence tags and 
 
 - A personal learning project. Use it only for media you have the right to download.
 - Back up anything you can't replace before giving any agent access to it.
-- Built with Claude. MIT license.
+- Built with Claude. MIT license, except the workflow image (CC BY-SA 4.0, credited above).
