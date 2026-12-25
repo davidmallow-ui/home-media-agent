@@ -1,0 +1,37 @@
+{
+  "mcpServers": {
+    "plex": {
+      "command": "docker",
+      "args": [
+        "compose",
+        "run",
+        "--rm",
+        "-T",
+        "--no-deps",
+        "plex-mcp"
+      ]
+    },
+    "qbittorrent": {
+      "command": "docker",
+      "args": [
+        "compose",
+        "run",
+        "--rm",
+        "-T",
+        "--no-deps",
+        "qbittorrent-mcp"
+      ]
+    },
+    "legal-sources": {
+      "command": "docker",
+      "args": [
+        "compose",
+        "run",
+        "--rm",
+        "-T",
+        "--no-deps",
+        "legal-sources-mcp"
+      ]
+    }
+  }
+}

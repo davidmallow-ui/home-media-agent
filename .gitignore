@@ -1,0 +1,10 @@
+# Your passwords and keys
+.env
+
+# Machine-specific Claude settings
+.claude/settings.local.json
+
+__pycache__/
+
+# Built by the release process
+dist/

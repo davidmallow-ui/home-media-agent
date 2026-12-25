@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "deny": [
+      "mcp__plex__media_delete",
+      "mcp__plex__server_empty_trash",
+      "mcp__plex__media_edit_metadata",
+      "Edit(//Volumes/**)",
+      "Bash(rm:*)",
+      "Bash(diskutil:*)"
+    ]
+  }
+}

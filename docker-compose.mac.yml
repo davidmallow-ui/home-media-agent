@@ -1,0 +1,7 @@
+# Mac trial only. Used automatically when .env is made from env.mac.example.
+services:
+  plex-mcp:
+    environment:
+      PLEX_URL: http://host.docker.internal:32400 # Plex runs as a normal Mac app
+  qbittorrent-mcp:
+    platform: linux/amd64 # no Apple Silicon version; Docker Desktop emulates it

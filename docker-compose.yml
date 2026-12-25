@@ -1,0 +1,97 @@
+# Fill in .env first (copy it from env.example).
+services:
+  # PIA VPN: always on. qBittorrent has no network except through this.
+  gluetun:
+    image: qmcgaw/gluetun:v3
+    container_name: gluetun
+    cap_add: [NET_ADMIN]
+    devices: ["/dev/net/tun:/dev/net/tun"]
+    restart: unless-stopped
+    volumes: ["${CONFIG_DIR}/gluetun:/gluetun"]
+    environment:
+      TZ: ${TZ}
+      VPN_SERVICE_PROVIDER: private internet access
+      OPENVPN_USER: ${PIA_USER}
+      OPENVPN_PASSWORD: ${PIA_PASSWORD}
+      SERVER_REGIONS: ${PIA_REGION}
+      PORT_FORWARD_ONLY: "true"
+      VPN_PORT_FORWARDING: "on"
+      # Hands PIA's forwarded port to qBittorrent and ties it to the VPN interface.
+      VPN_PORT_FORWARDING_UP_COMMAND: >-
+        /bin/sh -c 'wget -O- -nv --retry-connrefused --post-data "json={\"listen_port\":{{PORT}},\"current_network_interface\":\"{{VPN_INTERFACE}}\",\"random_port\":false,\"upnp\":false}" http://127.0.0.1:8080/api/v2/app/setPreferences'
+      VPN_PORT_FORWARDING_DOWN_COMMAND: >-
+        /bin/sh -c 'wget -O- -nv --retry-connrefused --post-data "json={\"listen_port\":0,\"current_network_interface\":\"lo\"}" http://127.0.0.1:8080/api/v2/app/setPreferences'
+    ports:
+      - "${HOST_IP}:8080:8080" # qBittorrent web page, home network only
+
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:latest # must be 5.2.0 or newer
+    container_name: qbittorrent
+    network_mode: "service:gluetun"
+    depends_on:
+      gluetun:
+        condition: service_healthy
+        restart: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+      WEBUI_PORT: "8080"
+    volumes:
+      - "${CONFIG_DIR}/qbittorrent:/config"
+      - "${DATA_DIR}:/data"
+      # Fails instead of filling the wrong disk if the media drive is unplugged.
+      - type: bind
+        source: ${MEDIA_DIR}
+        target: /data/media
+        bind: { create_host_path: false }
+
+  # Outside the VPN on purpose, so streaming keeps working.
+  # Start it with: docker compose --profile plex up -d
+  # Leave it off if Plex is installed as a normal app.
+  plex:
+    profiles: [plex]
+    image: lscr.io/linuxserver/plex:latest
+    container_name: plex
+    network_mode: host
+    restart: unless-stopped
+    devices: ["/dev/dri:/dev/dri"] # Intel graphics, for video conversion (needs Plex Pass)
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+      VERSION: docker
+      PLEX_CLAIM: ${PLEX_CLAIM:-}
+    volumes:
+      - "${CONFIG_DIR}/plex:/config"
+      # Fails instead of filling the wrong disk if the media drive is unplugged.
+      - type: bind
+        source: ${MEDIA_DIR}
+        target: /data/media
+        bind: { create_host_path: false }
+  # The three Claude bridges. Claude Code starts them on demand; no open ports.
+  plex-mcp: # scan, refresh, playback, playlists, metadata
+    profiles: [mcp]
+    image: ghcr.io/vladimir-tutin/plex-mcp-server:1.5.0
+    command: ["--transport", "stdio"]
+    environment:
+      PLEX_URL: http://${HOST_IP}:32400
+      PLEX_TOKEN: ${PLEX_TOKEN:-}
+
+  qbittorrent-mcp: # status, start, stop
+    profiles: [mcp]
+    image: ghcr.io/carldog/downloader-mcp:latest # Intel/AMD only
+    environment:
+      QBITTORRENT_URL: http://gluetun:8080
+      QBITTORRENT_API_KEY: ${QBITTORRENT_API_KEY:-}
+
+  legal-sources-mcp: # finds and queues freely licensed media only
+    profiles: [mcp]
+    image: python:3.13-alpine
+    user: "${PUID}:${PGID}"
+    command: ["python", "-I", "/app/server.py"]
+    volumes:
+      - "./legal-sources:/app:ro"
+      - "${DATA_DIR}/watch:/watch"

@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__legal-sources__search_legal_media",
+      "mcp__qbittorrent__qbittorrent_list_torrents",
+      "mcp__qbittorrent__qbittorrent_get_torrent",
+      "mcp__qbittorrent__qbittorrent_torrent_files",
+      "mcp__qbittorrent__qbittorrent_transfer_info",
+      "mcp__qbittorrent__qbittorrent_categories",
+      "mcp__qbittorrent__qbittorrent_version",
+      "mcp__plex__library_list",
+      "mcp__plex__library_get_contents",
+      "mcp__plex__library_get_details",
+      "mcp__plex__library_get_recently_added",
+      "mcp__plex__library_get_stats",
+      "mcp__plex__library_scan",
+      "mcp__plex__media_search",
+      "mcp__plex__media_get_details",
+      "mcp__plex__user_get_watch_history",
+      "mcp__plex__user_get_on_deck",
+      "mcp__plex__sessions_get_active",
+      "mcp__plex__client_list"
+    ],
+    "ask": [
+      "mcp__legal-sources__download_legal_media",
+      "mcp__qbittorrent__qbittorrent_start_torrents",
+      "mcp__qbittorrent__qbittorrent_stop_torrents",
+      "mcp__plex__media_delete",
+      "mcp__plex__server_empty_trash",
+      "mcp__plex__collection_delete",
+      "mcp__plex__playlist_delete",
+      "mcp__plex__media_edit_metadata"
+    ],
+    "deny": [
+      "mcp__qbittorrent__qbittorrent_add_torrent",
+      "Read(./.env)"
+    ]
+  }
+}
